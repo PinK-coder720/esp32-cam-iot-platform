@@ -1,0 +1,24 @@
+name: Deploy to Aliyun
+
+on:
+  push:
+    branches: [ "main", "feature/backend-api" ] 
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: SSH to Server and Deploy
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: root
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            cd /root/esp32-cam-iot-platform
+            git pull origin main
+            docker compose up -d --build
+            docker image prune -f
