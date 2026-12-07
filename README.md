@@ -42,14 +42,14 @@ esp32-cam-iot-platform/
 │   ├── app.py          # Flask 核心代码
 │   ├── index.html      # 照片展示与上传网页
 │   ├── Dockerfile      # 后端镜像构建文件
-│   ├── requirements.txt# Python 依赖清单
-│   └── uploads/        # 图片持久化目录（由 .gitkeep 占位）
+│   └──requirements.txt# Python 依赖清单
 ├── firmware/           # ESP32-CAM 设备端固件
 ├── deploy/             # 部署配置
 │   └── nginx.conf      # Nginx 反向代理配置
 ├── docker-compose.yml  # 多容器一键编排配置
 ├── .gitignore          # Git 忽略规则
 └── README.md           # 项目说明
+图片数据保存在 Docker 命名卷 uploads_data 中，不在项目目录内。
 ```
 
 ## 四、双方分工
@@ -90,7 +90,7 @@ docker compose up -d
 ```
 启动后：
 - 前端与 API 入口：`http://<服务器公网IP>/`
-- 图片数据将持久化保存在宿主机的 `./server/uploads` 目录。
+- 图片数据将持久化保存在宿主机的 `uploads_data`卷。
 
 ## 七、项目进度
 
